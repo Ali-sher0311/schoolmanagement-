@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Announcement Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+  background:linear-gradient(135deg,#0f172a,#020617);
+  color:#e2e8f0;
+  padding:20px;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  max-width:1100px;
+  margin:auto;
+}
+
+/* ===== HEADER ===== */
+.header{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.header h1{
+  font-size:clamp(22px,4vw,30px);
+}
+
+.header p{
+  color:#94a3b8;
+  font-size:14px;
+  margin-top:5px;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:#1e293b;
+  border:1px solid #334155;
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:20px;
+}
+
+/* ===== FORM GRID ===== */
+.form-grid{
+  display:grid;
+  gap:12px;
+}
+
+@media(min-width:600px){
+  .form-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+/* ===== FIELD ===== */
+.field{
+  display:flex;
+  flex-direction:column;
+}
+
+.field.full{
+  grid-column:1/-1;
+}
+
+label{
+  font-size:12px;
+  color:#94a3b8;
+  margin-bottom:5px;
+}
+
+/* ===== INPUT ===== */
+input, textarea{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #334155;
+  background:#020617;
+  color:white;
+  transition:0.2s;
+}
+
+textarea{
+  resize:none;
+  min-height:80px;
+}
+
+input:focus, textarea:focus{
+  border-color:#14b8a6;
+  box-shadow:0 0 0 2px rgba(20,184,166,0.2);
+  outline:none;
+}
+
+/* ===== BUTTON ===== */
+button{
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:500;
+  transition:0.2s;
+}
+
+.primary{
+  background:#14b8a6;
+  color:white;
+}
+
+.primary:hover{
+  background:#0d9488;
+}
+
+.secondary{
+  background:#3b82f6;
+  color:white;
+}
+
+.danger{
+  background:#ef4444;
+  color:white;
+}
+
+button:hover{
+  transform:translateY(-1px);
+}
+
+/* ===== LIST GRID ===== */
+.announcement-grid{
+  list-style:none;
+  display:grid;
+  gap:14px;
+}
+
+@media(min-width:600px){
+  .announcement-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(min-width:1024px){
+  .announcement-grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+/* ===== CARD ITEM ===== */
+.announcement-card{
+  background:#1e293b;
+  border:1px solid #334155;
+  border-radius:14px;
+  padding:16px;
+  transition:0.2s;
+}
+
+.announcement-card:hover{
+  border-color:#14b8a6;
+}
+
+/* ===== TEXT ===== */
+.title{
+  font-weight:600;
+  font-size:15px;
+}
+
+.desc{
+  font-size:13px;
+  margin-top:8px;
+  color:#cbd5f5;
+}
+
+/* ===== META ===== */
+.meta{
+  font-size:11px;
+  margin-top:10px;
+  color:#94a3b8;
+  background:#020617;
+  padding:6px;
+  border-radius:6px;
+  border:1px solid #334155;
+}
+
+/* ===== ACTIONS ===== */
+.actions{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+
+.actions button{
+  flex:1;
+  font-size:12px;
+}
+
+/* ===== EMPTY ===== */
+.empty{
+  text-align:center;
+  color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+  <h1>Announcement Management</h1>
+  <p>Create and manage announcements</p>
+</div>
+
+<!-- FORM -->
+<div class="card">
+  <div class="form-grid">
+
+    <div class="field">
+      <label>Title</label>
+      <input type="text" id="announcementTitle">
+    </div>
+
+    <div class="field full">
+      <label>Description</label>
+      <textarea id="announcementDescription"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Date</label>
+      <input type="date" id="announcementDate">
+    </div>
+
+    <div class="field">
+      <label>Time</label>
+      <input type="time" id="announcementTime">
+    </div>
+
+    <button class="primary full" onclick="addAnnouncement()">Add Announcement</button>
+
+  </div>
+</div>
+
+<!-- LIST -->
+<ul id="announcementList" class="announcement-grid"></ul>
+
+</div>
+
+<script>
+const announcementList = document.querySelector("#announcementList");
+
+function getAnnouncements(){
+  return JSON.parse(localStorage.getItem("announcements")) || [];
+}
+
+function addAnnouncement(){
+  const title = document.querySelector("#announcementTitle").value.trim();
+  const description = document.querySelector("#announcementDescription").value.trim();
+  const date = document.querySelector("#announcementDate").value;
+  const time = document.querySelector("#announcementTime").value;
+
+  if(!title || !description || !date || !time){
+    alert("Fill all fields");
+    return;
+  }
+
+  const announcements = getAnnouncements();
+
+  announcements.push({
+    id: Date.now(),
+    title,
+    description,
+    date,
+    time
+  });
+
+  localStorage.setItem("announcements", JSON.stringify(announcements));
+
+  document.querySelector("#announcementTitle").value = "";
+  document.querySelector("#announcementDescription").value = "";
+  document.querySelector("#announcementDate").value = "";
+  document.querySelector("#announcementTime").value = "";
+
+  renderAnnouncements();
+}
+
+function renderAnnouncements(){
+  const announcements = getAnnouncements();
+  announcementList.innerHTML = "";
+
+  if(announcements.length === 0){
+    announcementList.innerHTML = "<p class='empty'>No announcements yet</p>";
+    return;
+  }
+
+  announcements.forEach(a=>{
+    const li = document.createElement("li");
+    li.className = "announcement-card";
+
+    li.innerHTML = `
+      <div class="title">${a.title}</div>
+      <div class="desc">${a.description}</div>
+
+      <div class="meta">
+        ${a.date} • ${a.time}
+      </div>
+
+      <div class="actions">
+        <button class="secondary" onclick="editAnnouncement(${a.id})">Edit</button>
+        <button class="danger" onclick="deleteAnnouncements(${a.id})">Delete</button>
+      </div>
+    `;
+
+    announcementList.appendChild(li);
+  });
+}
+
+function deleteAnnouncements(id){
+  let announcements = getAnnouncements();
+  announcements = announcements.filter(a => a.id !== id);
+  localStorage.setItem("announcements", JSON.stringify(announcements));
+  renderAnnouncements();
+}
+
+function editAnnouncement(id){
+  const announcements = getAnnouncements();
+  const a = announcements.find(item => item.id === id);
+  if(!a) return;
+
+  const newTitle = prompt("Title", a.title);
+  const newDesc = prompt("Description", a.description);
+  const newDate = prompt("Date", a.date);
+  const newTime = prompt("Time", a.time);
+
+  if(!newTitle || !newDesc || !newDate || !newTime) return;
+
+  a.title = newTitle;
+  a.description = newDesc;
+  a.date = newDate;
+  a.time = newTime;
+
+  localStorage.setItem("announcements", JSON.stringify(announcements));
+  renderAnnouncements();
+}
+
+renderAnnouncements();
+</script>
+
+</body>
+</html>

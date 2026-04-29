@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Student Section</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+  background:linear-gradient(135deg,#0f172a,#020617);
+  color:#fff;
+  padding:15px;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container{
+  max-width:1100px;
+  margin:auto;
+}
+
+/* ===== HEADINGS ===== */
+h2{
+  text-align:center;
+  font-size:clamp(20px,4vw,30px);
+  margin-bottom:20px;
+}
+
+h3{
+  text-align:center;
+  margin-top:25px;
+  color:#94a3b8;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:#1e293b;
+  padding:15px;
+  border-radius:14px;
+  margin-bottom:20px;
+}
+
+/* ===== FORM GRID ===== */
+.form-wrapper{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+/* tablet */
+@media(min-width:600px){
+  .form-wrapper{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+/* desktop */
+@media(min-width:992px){
+  .form-wrapper{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+/* ===== FIELD ===== */
+.field{
+  display:flex;
+  flex-direction:column;
+}
+
+label{
+  font-size:12px;
+  margin-bottom:5px;
+  color:#94a3b8;
+}
+
+/* ===== INPUT ===== */
+input,select{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #334155;
+  background:#020617;
+  color:#fff;
+}
+
+/* ===== BUTTON ===== */
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#14b8a6;
+  color:white;
+  cursor:pointer;
+}
+
+/* full width button */
+.form-wrapper button{
+  grid-column:1/-1;
+}
+
+/* ===== SEARCH ===== */
+.search-box input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #334155;
+  background:#020617;
+  margin-top:10px;
+  color:white;
+}
+
+/* ===== STUDENT LIST ===== */
+#studentList{
+  list-style:none;
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+/* tablet */
+@media(min-width:600px){
+  #studentList{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+/* desktop */
+@media(min-width:992px){
+  #studentList{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+/* ===== CARD ITEM ===== */
+#studentList li{
+  background:#1e293b;
+  padding:14px;
+  border-radius:12px;
+  font-size:14px;
+  line-height:1.5;
+  word-break:break-word;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.action-btn{
+  margin-top:8px;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  width:100%;
+  cursor:pointer;
+}
+
+.edit{ background:#3b82f6; }
+.delete{ background:#ef4444; }
+
+/* ===== SMALL MOBILE FIX ===== */
+@media(max-width:400px){
+  input,select{ font-size:13px; padding:10px; }
+  button{ padding:10px; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Section</h2>
+
+<!-- FORM -->
+<div class="form-wrapper card">
+
+<div class="field">
+<label>Student Name</label>
+<input type="text" id="studentName">
+</div>
+
+<div class="field">
+<label>Roll Number</label>
+<input type="number" id="studentRollNumber">
+</div>
+
+<div class="field">
+<label>Class</label>
+<input type="number" id="studentClass">
+</div>
+
+<div class="field">
+<label>Father Name</label>
+<input type="text" id="guardianName">
+</div>
+
+<div class="field">
+<label>Guardian Number</label>
+<input type="number" id="guardianNumber">
+</div>
+
+<div class="field">
+<label>Gender</label>
+<select id="gender">
+<option value="">Select Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+
+<button onclick="addStudent()">Add / Update Student</button>
+
+</div>
+
+<!-- SEARCH -->
+<div class="search-box card">
+<input type="text" id="searchInput" placeholder="Search by name, class or roll number...">
+</div>
+
+<!-- LIST -->
+<div>
+<h3>Student List</h3>
+<ul id="studentList"></ul>
+</div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+const studentName = document.querySelector("#studentName");
+const rollNumber = document.querySelector("#studentRollNumber");
+const studentClass = document.querySelector("#studentClass");
+const guardianName = document.querySelector("#guardianName");
+const guardianNumber = document.querySelector("#guardianNumber");
+const gender = document.querySelector("#gender");
+const studentList = document.querySelector("#studentList");
+const searchInput = document.querySelector("#searchInput");
+
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let editIndex = -1;
+
+/* ===== RENDER ===== */
+function renderstudent() {
+studentList.innerHTML = "";
+
+const search = searchInput.value.toLowerCase();
+
+let filtered = students
+.map((stu, index) => ({ stu, index }))
+.filter(({ stu }) =>
+stu.name.toLowerCase().includes(search) ||
+stu.rollNumber.toString().includes(search) ||
+stu.class.toString().includes(search)
+);
+
+if (filtered.length === 0) {
+studentList.innerHTML = `<li>No student found</li>`;
+return;
+}
+
+filtered.forEach(({ stu, index }) => {
+const li = document.createElement("li");
+li.innerHTML = `
+Name: ${stu.name} | ${stu.gender} | Class ${stu.class}<br><br>
+Roll: ${stu.rollNumber}<br><br>
+Guardian: ${stu.guardian} | ${stu.number}<br>
+
+<button class="action-btn edit" onclick="editStudent(${index})">Edit</button>
+<button class="action-btn delete" onclick="deleteStudent(${index})">Delete</button>
+`;
+studentList.appendChild(li);
+});
+}
+
+/* ===== ADD / UPDATE ===== */
+window.addStudent = function () {
+
+if (
+studentName.value === "" ||
+studentClass.value === "" ||
+rollNumber.value === "" ||
+gender.value === "" ||
+guardianName.value === "" ||
+guardianNumber.value === ""
+) {
+alert("Fill all fields");
+return;
+}
+
+const newStudent = {
+name: studentName.value,
+class: studentClass.value,
+rollNumber: rollNumber.value,
+gender: gender.value,
+guardian: guardianName.value,
+number: guardianNumber.value,
+};
+
+if (editIndex === -1) {
+students.push(newStudent);
+} else {
+students[editIndex] = newStudent;
+editIndex = -1;
+}
+
+localStorage.setItem("students", JSON.stringify(students));
+
+studentName.value = "";
+studentClass.value = "";
+rollNumber.value = "";
+gender.value = "";
+guardianName.value = "";
+guardianNumber.value = "";
+
+renderstudent();
+};
+
+/* ===== EDIT ===== */
+window.editStudent = function (index) {
+const stu = students[index];
+
+studentName.value = stu.name;
+studentClass.value = stu.class;
+rollNumber.value = stu.rollNumber;
+gender.value = stu.gender;
+guardianName.value = stu.guardian;
+guardianNumber.value = stu.number;
+
+editIndex = index;
+};
+
+/* ===== DELETE ===== */
+window.deleteStudent = function (index) {
+if (!confirm("Delete this student?")) return;
+
+students.splice(index, 1);
+localStorage.setItem("students", JSON.stringify(students));
+renderstudent();
+};
+
+/* ===== SEARCH ===== */
+searchInput.addEventListener("input", renderstudent);
+
+renderstudent();
+
+});
+</script>
+
+
+</body>
+</html>

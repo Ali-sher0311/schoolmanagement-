@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- <style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+body{
+  display:flex;
+  background:#0b1220;
+  color:#e2e8f0;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:230px;
+  background:#020617;
+  height:100vh;
+  padding:20px;
+  border-right:1px solid #1f2937;
+}
+
+.logo{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:30px;
+}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.nav-item{
+  padding:12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:14px;
+  color:#94a3b8;
+  transition:0.2s;
+}
+
+.nav-item:hover,
+.nav-item.active{
+  background:#14b8a6;
+  color:white;
+}
+
+/* ===== MAIN ===== */
+.main{
+  flex:1;
+  padding:20px;
+}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.topbar h2{
+  font-size:20px;
+}
+
+.user{
+  font-size:13px;
+  color:#94a3b8;
+}
+
+/* ===== STATS ===== */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.stat-card{
+  background:#111827;
+  padding:18px;
+  border-radius:14px;
+  border:1px solid #1f2937;
+}
+
+.stat-title{
+  font-size:12px;
+  color:#94a3b8;
+}
+
+.stat-value{
+  font-size:22px;
+  font-weight:600;
+  margin-top:5px;
+}
+
+/* ===== CHART GRID ===== */
+.charts{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:20px;
+}
+
+.chart-card{
+  background:#111827;
+  padding:20px;
+  border-radius:16px;
+  border:1px solid #1f2937;
+}
+
+.chart-title{
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+/* responsive */
+@media(max-width:900px){
+  .charts{
+    grid-template-columns:1fr;
+  }
+  .sidebar{
+    display:none;
+  }
+}
+</style> -->
+
+<style>
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+/* ===== LAYOUT FIX ===== */
+body{
+  display:flex;
+  background:#0b1220;
+  color:#e2e8f0;
+  min-height:100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:230px;
+  background:#020617;
+  height:100vh;
+  padding:20px;
+  border-right:1px solid #1f2937;
+  position:sticky;
+  top:0;
+}
+
+.logo{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:30px;
+}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.nav-item{
+  padding:12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:14px;
+  color:#94a3b8;
+  transition:0.2s;
+}
+
+.nav-item:hover,
+.nav-item.active{
+  background:#14b8a6;
+  color:white;
+}
+
+/* ===== MAIN ===== */
+.main{
+  flex:1;
+  padding:20px;
+  min-width:0;
+}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.topbar h2{
+  font-size:20px;
+}
+
+.user{
+  font-size:13px;
+  color:#94a3b8;
+}
+
+/* ===== STATS ===== */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.stat-card{
+  background:#111827;
+  padding:18px;
+  border-radius:14px;
+  border:1px solid #1f2937;
+  min-width:0;
+}
+
+.stat-title{
+  font-size:12px;
+  color:#94a3b8;
+}
+
+.stat-value{
+  font-size:22px;
+  font-weight:600;
+  margin-top:5px;
+}
+
+/* ===== CHART GRID ===== */
+.charts{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:20px;
+}
+
+.chart-card{
+  background:#111827;
+  padding:20px;
+  border-radius:16px;
+  border:1px solid #1f2937;
+  min-width:0;
+  overflow:hidden;
+}
+
+canvas{
+  width:100% !important;
+  height:auto !important;
+}
+
+/* =========================
+   RESPONSIVE BREAKPOINTS
+========================= */
+
+/* TABLET */
+@media(max-width:1024px){
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .charts{
+    grid-template-columns:1fr;
+  }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  body{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+  }
+
+  .nav{
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .nav-item{
+    flex:1 1 40%;
+    text-align:center;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .charts{
+    grid-template-columns:1fr;
+  }
+
+  .chart-card{
+    padding:15px;
+  }
+}
+
+/* SMALL MOBILE */
+@media(max-width:420px){
+  .nav-item{
+    flex:1 1 100%;
+  }
+
+  .stat-value{
+    font-size:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">Creative Readers</div>
+
+  <div class="nav">
+    <div class="nav-item active">Dashboard</div>
+    <div class="nav-item" onclick="go('admin-class-section.html')">Classes</div>
+    <div class="nav-item" onclick="go('admin-student-section.html')">Students</div>
+    <div class="nav-item" onclick="go('admin-teacher-section.html')">Teachers</div>
+    <div class="nav-item" onclick="go('admin-complain-section.html')">Complaints</div>
+    <div class="nav-item" onclick="go('admin-announcement-section.html')">Announcements</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <h2>Dashboard Overview</h2>
+  <div class="user">Admin</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-title">Total Students</div>
+    <div class="stat-value" id="studentsCount">0</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">Total Teachers</div>
+    <div class="stat-value" id="teachersCount">0</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">Complaints</div>
+    <div class="stat-value" id="complaintsCount">0</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">Announcements</div>
+    <div class="stat-value" id="announcementsCount">0</div>
+  </div>
+</div>
+
+<!-- CHARTS -->
+<div class="charts">
+
+<div class="chart-card">
+  <div class="chart-title">Students Growth</div>
+  <canvas id="studentsChart"></canvas>
+</div>
+
+<div class="chart-card">
+  <div class="chart-title">Complaints Status</div>
+  <canvas id="complaintsChart"></canvas>
+</div>
+
+</div>
+
+</div>
+
+<script>
+function go(url){
+  window.location.href = url;
+}
+
+/* ===== LOAD DATA ===== */
+function loadStats(){
+  const students = JSON.parse(localStorage.getItem("students")) || [];
+  const teachers = JSON.parse(localStorage.getItem("teachers")) || [];
+  const complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+  const announcements = JSON.parse(localStorage.getItem("announcements")) || [];
+
+  document.getElementById("studentsCount").textContent = students.length;
+  document.getElementById("teachersCount").textContent = teachers.length;
+  document.getElementById("complaintsCount").textContent = complaints.length;
+  document.getElementById("announcementsCount").textContent = announcements.length;
+
+  // complaints chart
+  const resolved = complaints.filter(c=>c.resolved).length;
+  const pending = complaints.length - resolved;
+
+  new Chart(document.getElementById("complaintsChart"),{
+    type:"doughnut",
+    data:{
+      labels:["Resolved","Pending"],
+      datasets:[{
+        data:[resolved,pending]
+      }]
+    }
+  });
+
+  // students chart (fake monthly demo data)
+  new Chart(document.getElementById("studentsChart"),{
+    type:"line",
+    data:{
+      labels:["Jan","Feb","Mar","Apr","May","Jun"],
+      datasets:[{
+        label:"Students",
+        data:[5,10,15,20,25,students.length]
+      }]
+    }
+  });
+}
+
+loadStats();
+</script>
+
+</body>
+</html>

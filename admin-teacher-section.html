@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teacher Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+  background:linear-gradient(135deg,#0f172a,#020617);
+  color:#e2e8f0;
+  padding:20px;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+
+/* ===== HEADER ===== */
+.header{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.header h1{
+  font-size:clamp(22px,4vw,32px);
+  font-weight:600;
+}
+
+.header p{
+  color:#94a3b8;
+  font-size:14px;
+  margin-top:6px;
+}
+
+/* ===== GRID LAYOUT ===== */
+.grid{
+  display:grid;
+  gap:20px;
+}
+
+@media(min-width:1024px){
+  .grid{
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+/* ===== CARD ===== */
+.card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title{
+  font-size:16px;
+  font-weight:500;
+  margin-bottom:15px;
+}
+
+/* ===== FORM GRID ===== */
+.form-grid{
+  display:grid;
+  gap:12px;
+}
+
+@media(min-width:600px){
+  .form-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+/* ===== FIELD ===== */
+.field{
+  display:flex;
+  flex-direction:column;
+}
+
+.field.full{
+  grid-column:1/-1;
+}
+
+label{
+  font-size:12px;
+  color:#94a3b8;
+  margin-bottom:5px;
+}
+
+/* ===== INPUT ===== */
+input{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #334155;
+  background:#020617;
+  color:#fff;
+  transition:0.2s;
+}
+
+input:focus{
+  border-color:#14b8a6;
+  box-shadow:0 0 0 2px rgba(20,184,166,0.2);
+  outline:none;
+}
+
+/* ===== BUTTON ===== */
+button{
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:500;
+  transition:0.2s;
+}
+
+.primary{
+  background:#14b8a6;
+  color:#fff;
+}
+
+.primary:hover{
+  background:#0d9488;
+}
+
+.secondary{
+  background:#3b82f6;
+  color:white;
+}
+
+.danger{
+  background:#ef4444;
+  color:white;
+}
+
+button:hover{
+  transform:translateY(-1px);
+}
+
+/* ===== LECTURE PREVIEW ===== */
+.preview{
+  margin-top:10px;
+}
+
+.preview li{
+  background:#020617;
+  padding:8px 10px;
+  border-radius:8px;
+  font-size:12px;
+  margin-bottom:6px;
+  border:1px solid #334155;
+}
+
+/* ===== TEACHER LIST ===== */
+.teacher-list{
+  display:grid;
+  gap:12px;
+}
+
+.teacher-card{
+  background:#1e293b;
+  padding:16px;
+  border-radius:14px;
+  border:1px solid #334155;
+  transition:0.2s;
+}
+
+.teacher-card:hover{
+  border-color:#14b8a6;
+}
+
+/* ===== TEXT ===== */
+.teacher-name{
+  font-weight:600;
+  font-size:15px;
+}
+
+.teacher-meta{
+  font-size:13px;
+  color:#94a3b8;
+  margin-top:4px;
+}
+
+/* ===== LECTURE BOX ===== */
+.lecture-box{
+  background:#020617;
+  padding:8px;
+  border-radius:8px;
+  margin-top:6px;
+  font-size:12px;
+  border:1px solid #334155;
+}
+
+/* ===== ACTIONS ===== */
+.actions{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+
+.actions button{
+  flex:1;
+  font-size:12px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:500px){
+  .actions{
+    flex-direction:column;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+  <h1>Teacher Management</h1>
+  <p>Manage teachers and lecture schedules</p>
+</div>
+
+<div class="grid">
+
+<!-- LEFT SIDE -->
+<div class="card">
+
+<div class="section-title">Teacher Info</div>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Name</label>
+<input type="text" id="teacherName">
+</div>
+
+<div class="field">
+<label>Username</label>
+<input type="text" id="teacherUsername">
+</div>
+
+<div class="field full">
+<label>Password</label>
+<input type="password" id="teacherPassword">
+</div>
+
+</div>
+
+<div class="section-title" style="margin-top:20px;">Lecture Schedule</div>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Class</label>
+<input type="number" id="lectureClass">
+</div>
+
+<div class="field">
+<label>Subject</label>
+<input type="text" id="lectureSubject">
+</div>
+
+<div class="field">
+<label>From</label>
+<input type="time" id="lectureFrom">
+</div>
+
+<div class="field">
+<label>To</label>
+<input type="time" id="lectureTo">
+</div>
+
+<button class="primary full" onclick="addLecture()">+ Add Lecture</button>
+
+</div>
+
+<ul id="previewLecture" class="preview"></ul>
+
+<button class="primary" style="margin-top:15px;width:100%;" onclick="addTeacher()">Save Teacher</button>
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="card">
+
+<div class="section-title">Teachers</div>
+
+<div id="teacherList" class="teacher-list"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+// same JS (unchanged logic)
+const teacherName = document.querySelector("#teacherName");
+const teacherUsername = document.querySelector("#teacherUsername");
+const teacherPassword = document.querySelector("#teacherPassword");
+
+const lectureClass = document.querySelector("#lectureClass");
+const lectureSubject = document.querySelector("#lectureSubject");
+const lectureFrom = document.querySelector("#lectureFrom");
+const lectureTo = document.querySelector("#lectureTo");
+
+const lecturePreview = document.querySelector("#previewLecture");
+const teacherList = document.querySelector("#teacherList");
+
+let tempLectures = [];
+
+function addLecture(){
+if(!lectureClass.value || !lectureFrom.value || !lectureTo.value){
+alert("Fill all lecture fields");
+return;
+}
+
+tempLectures.push({
+class:lectureClass.value,
+subject:lectureSubject.value,
+from:lectureFrom.value,
+to:lectureTo.value
+});
+
+renderlecturePreview();
+
+lectureClass.value="";
+lectureSubject.value="";
+lectureFrom.value="";
+lectureTo.value="";
+}
+
+function renderlecturePreview(){
+lecturePreview.innerHTML="";
+tempLectures.forEach(lec=>{
+const li=document.createElement("li");
+li.textContent=`Class ${lec.class} • ${lec.subject} • ${lec.from}-${lec.to}`;
+lecturePreview.appendChild(li);
+});
+}
+
+function addTeacher(){
+if(!teacherName.value || !teacherUsername.value || !teacherPassword.value){
+alert("Fill all fields");
+return;
+}
+
+let teachers=JSON.parse(localStorage.getItem("teachers"))||[];
+
+teachers.push({
+name:teacherName.value,
+username:teacherUsername.value,
+password:teacherPassword.value,
+lectures:tempLectures
+});
+
+localStorage.setItem("teachers",JSON.stringify(teachers));
+
+teacherName.value="";
+teacherUsername.value="";
+teacherPassword.value="";
+tempLectures=[];
+lecturePreview.innerHTML="";
+
+renderTeacher();
+}
+
+function renderTeacher(){
+let teachers=JSON.parse(localStorage.getItem("teachers"))||[];
+teacherList.innerHTML="";
+
+if(teachers.length===0){
+teacherList.innerHTML="<p style='color:#94a3b8'>No teachers yet</p>";
+return;
+}
+
+teachers.forEach((t,i)=>{
+const div=document.createElement("div");
+div.className="teacher-card";
+
+let lecturesHTML="";
+t.lectures.forEach(l=>{
+lecturesHTML+=`<div class="lecture-box">Class ${l.class} • ${l.subject} • ${l.from}-${l.to}</div>`;
+});
+
+div.innerHTML=`
+<div class="teacher-name">${t.name}</div>
+<div class="teacher-meta">@${t.username}</div>
+
+<div style="margin-top:8px;">
+${lecturesHTML || "<div class='lecture-box'>No lectures</div>"}
+</div>
+
+<div class="actions">
+<button class="secondary" onclick="addLectureToTeacher(${i})">Add</button>
+<button class="danger" onclick="deleteTeacher(${i})">Delete</button>
+</div>
+`;
+
+teacherList.appendChild(div);
+});
+}
+
+function addLectureToTeacher(i){
+const c=prompt("Class");
+const s=prompt("Subject");
+const f=prompt("From");
+const t=prompt("To");
+
+if(!c||!f||!t)return;
+
+let teachers=JSON.parse(localStorage.getItem("teachers"))||[];
+
+teachers[i].lectures.push({class:c,subject:s,from:f,to:t});
+
+localStorage.setItem("teachers",JSON.stringify(teachers));
+renderTeacher();
+}
+
+function deleteTeacher(i){
+let teachers=JSON.parse(localStorage.getItem("teachers"))||[];
+teachers.splice(i,1);
+localStorage.setItem("teachers",JSON.stringify(teachers));
+renderTeacher();
+}
+
+renderTeacher();
+</script>
+
+</body>
+</html>

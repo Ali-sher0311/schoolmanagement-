@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>admin login panel</title>
+    <!-- <style>
+        h2{
+            text-align: center;
+            margin-top: 10%;
+            background-color: navy;
+            padding: 1%;
+            color: white;
+            display: inline-block;
+            margin-left: 44%;
+            border-radius: 5%;
+        }
+    #login-form{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    #login-form label {
+        margin-right: 16%;
+        margin-top: o.5%;
+    }
+    #login-form input{
+        padding: 0.5rem;
+        border: none;
+        border-bottom: 2px solid gray;
+        background-color: white;
+        margin-top: 0.5%;
+        margin-bottom: 0.3%;
+        width: 20%;
+    }
+    #login-form button{
+        padding: 0.5rem;
+        width: 9%;
+        margin-top: 1%;
+        border-radius: 3%;
+        border: none;
+        background-color: navy;
+        color: white;
+        cursor: pointer;
+         transition: transform 0.3s ease;
+    }
+    #login-form button:hover{
+  transform: scale(1.08); /* thora sa bara */
+}
+    </style> -->
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #111827);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* ===== TITLE ===== */
+h2 {
+  font-size: clamp(20px, 3vw, 28px);
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* ===== FORM CARD ===== */
+#login-form {
+  width: 100%;
+  max-width: 350px;
+  background: #1e293b;
+  padding: 30px 25px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.05);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* LABEL */
+#login-form label {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* INPUT */
+#login-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #fff;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+/* focus effect */
+#login-form input:focus {
+  border-color: #28c2a0;
+  box-shadow: 0 0 0 2px rgba(40,194,160,0.2);
+}
+
+/* BUTTON */
+#login-form button {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #28c2a0, #1ea88a);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* hover */
+#login-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(40,194,160,0.3);
+}
+
+/* ERROR TEXT */
+#error {
+  color: #f87171;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 5px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* small devices */
+@media (max-width: 400px) {
+  #login-form {
+    padding: 25px 18px;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+}
+
+/* tablets */
+@media (min-width: 768px) {
+  #login-form {
+    max-width: 380px;
+    padding: 35px 30px;
+  }
+}
+
+/* large screens */
+@media (min-width: 1200px) {
+  #login-form {
+    max-width: 420px;
+  }
+}
+  </style>
+  
+  </head>
+  <body>
+    <h2>Admin Login</h2>
+    <form id="login-form">
+        <label for="email">Username</label>
+      <input type="text" id="email" placeholder="enter your email " />
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" />
+      <button type="submit">Login</button>
+      <p id="error"></p>
+    </form>
+    <script>
+      const loginForm = document.querySelector("#login-form");
+      const error = document.querySelector("#error");
+      const adminEmail = "admin@1234";
+      const adminPassword = "123456";
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.querySelector("#email").value;
+        const password = document.querySelector("#password").value;
+        if (adminEmail === email && adminPassword === password) {
+          localStorage.setItem("adminLoggedIn", "true");
+          window.location.href = "admin-dashboard.html";
+        } else {
+          error.innerText = "invalid Email or Password ";
+        }
+      });
+    </script>
+  </body>
+</html>

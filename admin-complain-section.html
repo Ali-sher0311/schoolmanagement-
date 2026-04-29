@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complaints Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+  background:linear-gradient(135deg,#0f172a,#020617);
+  color:#e2e8f0;
+  padding:20px;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  max-width:1100px;
+  margin:auto;
+}
+
+/* ===== HEADER ===== */
+.header{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.header h1{
+  font-size:clamp(22px,4vw,30px);
+}
+
+.header p{
+  color:#94a3b8;
+  font-size:14px;
+  margin-top:5px;
+}
+
+/* ===== GRID ===== */
+.complaints-grid{
+  list-style:none;
+  display:grid;
+  gap:14px;
+}
+
+@media(min-width:600px){
+  .complaints-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(min-width:1024px){
+  .complaints-grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+/* ===== CARD ===== */
+.complaint-card{
+  background:#1e293b;
+  border:1px solid #334155;
+  border-radius:14px;
+  padding:16px;
+  transition:0.25s;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.complaint-card:hover{
+  border-color:#14b8a6;
+  transform:translateY(-3px);
+}
+
+/* ===== HEADER TEXT ===== */
+.complaint-header{
+  font-size:14px;
+  font-weight:500;
+}
+
+.meta{
+  font-size:12px;
+  color:#94a3b8;
+  margin-top:4px;
+}
+
+/* ===== MESSAGE ===== */
+.complaint-text{
+  margin-top:10px;
+  font-size:13px;
+  line-height:1.5;
+  background:#020617;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #334155;
+}
+
+/* ===== FOOTER ===== */
+.card-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:12px;
+  gap:10px;
+}
+
+/* ===== STATUS ===== */
+.status{
+  font-size:11px;
+  padding:4px 8px;
+  border-radius:999px;
+}
+
+.pending{
+  background:#f59e0b20;
+  color:#fbbf24;
+}
+
+.resolved{
+  background:#22c55e20;
+  color:#4ade80;
+}
+
+/* ===== BUTTON ===== */
+.resolve-btn{
+  padding:8px 10px;
+  border:none;
+  border-radius:8px;
+  font-size:12px;
+  cursor:pointer;
+  background:#14b8a6;
+  color:white;
+  transition:0.2s;
+}
+
+.resolve-btn:hover{
+  background:#0d9488;
+}
+
+.resolve-btn:disabled{
+  background:#475569;
+  cursor:not-allowed;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty{
+  text-align:center;
+  color:#94a3b8;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+  <h1>Complaints Management</h1>
+  <p>Track and resolve student complaints</p>
+</div>
+
+<ul id="complaintsList" class="complaints-grid"></ul>
+
+</div>
+
+<script>
+const complaintsList = document.getElementById("complaintsList");
+
+/* ===== LOAD ===== */
+function loadComplaints() {
+  const complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+  complaintsList.innerHTML = "";
+
+  if (complaints.length === 0) {
+    complaintsList.innerHTML = "<p class='empty'>No complaints found</p>";
+    return;
+  }
+
+  complaints.forEach(c => {
+    const li = document.createElement("li");
+    li.className = "complaint-card";
+
+    li.innerHTML = `
+      <div>
+        <div class="complaint-header">${c.studentName}</div>
+        <div class="meta">Roll: ${c.rollNumber} • Class ${c.class}</div>
+
+        <div class="complaint-text">
+          ${c.complaint}
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span class="status ${c.resolved ? "resolved" : "pending"}">
+          ${c.resolved ? "Resolved" : "Pending"}
+        </span>
+
+        <button 
+          class="resolve-btn"
+          onclick="resolveComplaint(${c.id})"
+          ${c.resolved ? "disabled" : ""}
+        >
+          Resolve
+        </button>
+      </div>
+    `;
+
+    complaintsList.appendChild(li);
+  });
+}
+
+/* ===== RESOLVE ===== */
+function resolveComplaint(id) {
+  let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+
+  const index = complaints.findIndex(c => c.id === id);
+  if (index === -1) return;
+
+  complaints[index].resolved = true;
+
+  localStorage.setItem("complaints", JSON.stringify(complaints));
+
+  // Better UX than alert
+  console.log(`Resolved: ${complaints[index].studentName}`);
+
+  loadComplaints();
+}
+
+/* ===== INIT ===== */
+loadComplaints();
+</script>
+
+</body>
+</html>
